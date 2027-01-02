@@ -1,0 +1,22 @@
+class Solution {
+    public String makeGood(String s) {
+         Stack<Character> S = new Stack<>();
+
+        for (int i=0;i<s.length();i++) {
+            char ch = s.charAt(i);
+            if (!S.isEmpty() && Math.abs(S.peek() - ch) == 32) {
+                S.pop();
+            } else {
+                S.push(ch);
+            }
+        }
+
+        StringBuilder str = new StringBuilder();
+
+        while (!S.isEmpty()) {
+            str.append(S.pop());
+        }
+
+        return str.reverse().toString();   
+    }
+}
